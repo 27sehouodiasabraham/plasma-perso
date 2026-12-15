@@ -1,4 +1,5 @@
 {
+    "KPackageStructure": "Plasma/Applet",
     "KPlugin": {
         "Authors": [
             {
@@ -7,11 +8,12 @@
             }
         ],
         "Category": "System Information",
-        "Description": "Panneau d'options rapides (batterie, volume, Wi-Fi, Bluetooth, etc.)",
+        "Description": "Panneau d'options rapides fonctionnel : batterie, volume, luminosité, Wi-Fi, Bluetooth, profils d'énergie, mode nuit, style sombre/clair, ne pas déranger, mode avion",
         "Icon": "preferences-system-power-management",
         "Id": "com.aso.quicksettings",
+        "License": "MIT",
         "Name": "Quick Settings",
-        "Version": "0.1.0",
+        "Version": "0.2.0",
         "Website": ""
     },
     "X-Plasma-API-Minimum-Version": "6.0",

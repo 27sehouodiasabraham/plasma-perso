@@ -1,0 +1,9 @@
+[33mcommit 9dc9b4a5dfb4f5c7d4b15eb6cb0e5e553ffe6ad5[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmaster[m[33m)[m
+Author: Abraham <odiasabrahamsehou@gmail.com>
+Date:   Tue Dec 15 13:07:28 2026 +0100
+
+    Deuxième commit :première fénêtre
+
+ plasmoids/com.aso.quicksettings/package/contents/ui/main.qml | 191 [32m+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++[m
+ plasmoids/com.aso.quicksettings/package/metadata.json        |  19 [32m+++++++++[m
+ 2 files changed, 210 insertions(+)
