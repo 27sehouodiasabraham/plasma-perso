@@ -1,0 +1,19 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "Odias Abraham SEHOU"
+            }
+        ],
+        "Category": "System Information",
+        "Description": "Panneau d'options rapides (batterie, volume, Wi-Fi, Bluetooth, etc.)",
+        "Icon": "preferences-system-power-management",
+        "Id": "com.aso.quicksettings",
+        "Name": "Quick Settings",
+        "Version": "0.1.0",
+        "Website": ""
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
