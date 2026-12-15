@@ -1,0 +1,31 @@
+# Build
+build/
+*.o
+*.so
+*.qmlc
+*.jsc
+
+# Plasma / Qt
+*.plasmoid
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+*.user
+*.autosave
+
+# IDE
+.idea/
+.vscode/
+*.pro.user*
+*.kdev4
+.qtcreator/
+
+# OS
+.DS_Store
+Thumbs.db
+*~
+
+# Local
+*.local
+.env
