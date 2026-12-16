@@ -25,7 +25,7 @@ plasmoidviewer -a plasmoids/com.aso.quicksettings/package
 systemctl --user restart plasma-plasmashell.service
 ```
 
-## Réglages dans `contents/ui/Backend.qml`
+## Anciens réglages (désormais dans « Configurer… » > Comportement)
 
 - `darkScheme` / `lightScheme` : noms des schémas de couleurs (défaut `BreezeDark` / `BreezeLight`).
   Liste disponible : `plasma-apply-colorscheme --list-schemes`.
@@ -42,3 +42,10 @@ systemctl --user restart plasma-plasmashell.service
 - Wi-Fi : un réseau sécurisé jamais utilisé demande le mot de passe dans la liste ;
   les réseaux enregistrés se connectent en un clic.
 - Mode avion : coupe le Wi-Fi et le Bluetooth ; le désactiver exécute `rfkill unblock all`.
+
+## Personnalisation (clic droit sur le widget → Configurer…)
+5 pages : **Barre du panneau** (éléments, icônes, taille, couleur, opacité, molette, clic du milieu), **Fonctionnalités** (chaque tuile,
+ordre, colonnes, curseurs et boutons de l'en-tête), **Icônes** (toutes les icônes remplaçables), **Apparence** (taille de la fenêtre, tuiles,
+couleur d'accent, police, couleur des icônes, opacité) et **Comportement** (fréquences d'actualisation, schémas sombre/clair,
+température du mode nuit, seuil de batterie faible, volume > 100 %).
+Les réglages de `Backend.qml` listés plus haut sont maintenant dans cette interface.

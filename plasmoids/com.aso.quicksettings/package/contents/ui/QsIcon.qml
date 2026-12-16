@@ -1,13 +1,17 @@
 import QtQuick
+import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 
-// Icône monochrome qui suit automatiquement le thème (clair/sombre) :
-// la couleur est liée à Kirigami.Theme et se met à jour dès que le schéma de couleurs change.
+// Icône qui suit le thème : la couleur est liée à Kirigami.Theme et se met à jour dès que
+// le schéma de couleurs change. Réglages : « Colorer les icônes » et « Couleur des icônes ».
 Kirigami.Icon {
-    property color tint: Kirigami.Theme.textColor
+    readonly property var cfg: Plasmoid.configuration
 
-    isMask: true
-    color: tint
+    property color tint: cfg.iconColorCustom ? cfg.iconColor : Kirigami.Theme.textColor
+    property bool masked: cfg.tintIcons
+
+    isMask: masked
+    color: masked ? tint : "transparent"
     implicitWidth: Kirigami.Units.iconSizes.smallMedium
     implicitHeight: Kirigami.Units.iconSizes.smallMedium
     fallback: "image-missing"

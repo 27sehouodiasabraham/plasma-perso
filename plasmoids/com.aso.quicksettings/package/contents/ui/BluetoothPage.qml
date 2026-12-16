@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as QQC2
+import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
 import org.kde.plasma.components as PlasmaComponents
 import "../code/util.js" as Util
@@ -22,7 +23,7 @@ ColumnLayout {
             icon.name: "go-previous"
             onClicked: page.back()
         }
-        PlasmaComponents.Label {
+        QsLabel {
             text: "Bluetooth"
             font.bold: true
             Layout.fillWidth: true
@@ -47,16 +48,16 @@ ColumnLayout {
         }
     }
 
-    PlasmaComponents.Label {
+    QsLabel {
         Layout.fillWidth: true
         visible: text.length > 0
         text: page.backend.btMessage
         color: Kirigami.Theme.negativeTextColor
         wrapMode: Text.Wrap
-        font: Kirigami.Theme.smallFont
+        small: true
     }
 
-    PlasmaComponents.Label {
+    QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: !page.backend.btPresent || !page.backend.btPowered
@@ -67,7 +68,7 @@ ColumnLayout {
         opacity: 0.7
     }
 
-    PlasmaComponents.Label {
+    QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
         visible: page.backend.btPowered && list.count === 0
@@ -136,19 +137,19 @@ ColumnLayout {
                     Layout.fillWidth: true
                     spacing: 0
 
-                    PlasmaComponents.Label {
+                    QsLabel {
                         Layout.fillWidth: true
                         text: row.name
                         font.bold: row.connected
                         elide: Text.ElideRight
                     }
-                    PlasmaComponents.Label {
+                    QsLabel {
                         Layout.fillWidth: true
                         text: (row.connected ? "Connecté" : row.paired ? "Appairé" : "Disponible")
                               + (row.battery >= 0 ? " · Batterie " + row.battery + " %" : "")
                               + (row.rssi > -999 ? " · " + row.rssi + " dBm" : "")
                         opacity: 0.7
-                        font: Kirigami.Theme.smallFont
+                        small: true
                         elide: Text.ElideRight
                     }
                 }

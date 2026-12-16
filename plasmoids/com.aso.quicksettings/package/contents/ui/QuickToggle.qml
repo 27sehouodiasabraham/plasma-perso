@@ -1,11 +1,13 @@
 import QtQuick
 import QtQuick.Layouts
+import org.kde.plasma.plasmoid
 import org.kde.kirigami as Kirigami
-import org.kde.plasma.components as PlasmaComponents
 
-// Tuile d'action rapide. Active = fond d'accent ; les couleurs (texte + icône) suivent le thème.
+// Tuile d'action rapide, entièrement pilotée par les réglages (hauteur, arrondi, opacité, couleur d'accent).
 Rectangle {
     id: tile
+
+    readonly property var cfg: Plasmoid.configuration
 
     property string iconName
     property string title
@@ -16,11 +18,15 @@ Rectangle {
     signal toggled()
     signal detailsRequested()
 
-    readonly property color fg: active ? Kirigami.Theme.highlightedTextColor : Kirigami.Theme.textColor
+    readonly property color accent: cfg.activeColorCustom ? cfg.activeColor : Kirigami.Theme.highlightColor
+    readonly property color activeFg: cfg.activeColorCustom
+        ? ((0.299 * accent.r + 0.587 * accent.g + 0.114 * accent.b) > 0.6 ? "#000000" : "#ffffff")
+        : Kirigami.Theme.highlightedTextColor
+    readonly property color fg: active ? activeFg : Kirigami.Theme.textColor
 
-    implicitHeight: Kirigami.Units.gridUnit * 3
-    radius: 8
-    color: active ? Kirigami.Theme.highlightColor : Qt.alpha(Kirigami.Theme.textColor, 0.08)
+    implicitHeight: cfg.tileHeight
+    radius: cfg.tileRadius
+    color: active ? accent : Qt.alpha(Kirigami.Theme.textColor, cfg.tileOpacity / 100)
 
     Behavior on color {
         ColorAnimation { duration: Kirigami.Units.shortDuration }
@@ -55,7 +61,7 @@ Rectangle {
 
                 QsIcon {
                     source: tile.iconName
-                    tint: tile.fg
+                    tint: tile.active ? tile.activeFg : (tile.cfg.iconColorCustom ? tile.cfg.iconColor : Kirigami.Theme.textColor)
                     implicitWidth: Kirigami.Units.iconSizes.medium
                     implicitHeight: Kirigami.Units.iconSizes.medium
                 }
@@ -64,20 +70,20 @@ Rectangle {
                     Layout.fillWidth: true
                     spacing: 0
 
-                    PlasmaComponents.Label {
+                    QsLabel {
                         Layout.fillWidth: true
                         text: tile.title
                         color: tile.fg
                         font.bold: true
                         elide: Text.ElideRight
                     }
-                    PlasmaComponents.Label {
+                    QsLabel {
                         Layout.fillWidth: true
                         visible: text.length > 0
                         text: tile.subtitle
                         color: tile.fg
                         opacity: 0.8
-                        font: Kirigami.Theme.smallFont
+                        small: true
                         elide: Text.ElideRight
                     }
                 }

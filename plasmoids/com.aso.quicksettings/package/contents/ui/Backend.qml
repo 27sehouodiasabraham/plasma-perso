@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
+import org.kde.plasma.plasmoid
 import org.kde.plasma.plasma5support as P5Support
 import org.kde.notificationmanager as NotificationManager
 import "../code/util.js" as Util
@@ -9,10 +10,12 @@ import "../code/util.js" as Util
 Item {
     id: be
 
-    // ================= Réglages (à adapter) =================
-    property string darkScheme: "BreezeDark"
-    property string lightScheme: "BreezeLight"
-    property int nightTemperature: 4500
+    // ================= Réglages (lus depuis la configuration du widget) =================
+    readonly property var cfg: Plasmoid.configuration
+    readonly property string darkScheme: cfg.darkScheme.length > 0 ? cfg.darkScheme : "BreezeDark"
+    readonly property string lightScheme: cfg.lightScheme.length > 0 ? cfg.lightScheme : "BreezeLight"
+    readonly property int nightTemperature: cfg.nightTemperature
+    readonly property int volumeMax: cfg.volumeBoost ? 150 : 100
 
     // ================= État : batterie =================
     property bool hasBattery: false
@@ -126,7 +129,7 @@ Item {
 
     Timer {
         id: pollTimer
-        interval: be.active ? 3000 : 20000
+        interval: (be.active ? be.cfg.refreshOpenSec : be.cfg.refreshClosedSec) * 1000
         running: true
         repeat: true
         triggeredOnStart: true
@@ -187,7 +190,7 @@ Item {
 
     // ================= Volume =================
     function setVolume(pct) {
-        pct = Math.max(0, Math.min(150, Math.round(pct)));
+        pct = Math.max(0, Math.min(volumeMax, Math.round(pct)));
         volume = pct;
         _volTouched = Date.now();
         volTimer.pending = pct;
@@ -402,7 +405,7 @@ Item {
             return;
         }
         btScanning = !!scan;
-        runScript("bt-list.sh", scan ? "scan" : "", function (out) {
+        runScript("bt-list.sh", scan ? "scan " + cfg.btScanSec : "", function (out) {
             btScanning = false;
             parseBluetooth(out);
         });
