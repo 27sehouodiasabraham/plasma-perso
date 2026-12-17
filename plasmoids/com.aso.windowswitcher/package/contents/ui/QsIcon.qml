@@ -1,8 +1,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 
-// Icône qui suit le thème : couleur liée à Kirigami.Theme (mise à jour dès que le schéma de couleurs change).
-// masked = false : conserve les couleurs d'origine de l'icône.
+// Icône qui suit le thème ou une teinte personnalisée.
 Kirigami.Icon {
     property color tint: Kirigami.Theme.textColor
     property bool masked: true
@@ -14,6 +13,8 @@ Kirigami.Icon {
     fallback: "image-missing"
 
     Behavior on color {
-        ColorAnimation { duration: Kirigami.Units.shortDuration }
+        ColorAnimation {
+            duration: Kirigami.Units.shortDuration
+        }
     }
 }

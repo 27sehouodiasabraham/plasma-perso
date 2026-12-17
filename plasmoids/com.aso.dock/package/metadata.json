@@ -1,0 +1,21 @@
+{
+    "KPackageStructure": "Plasma/Applet",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "Odias Abraham SEHOU"
+            }
+        ],
+        "Category": "Windows and Tasks",
+        "Description": "Dock flottant vitré minimaliste pour applications épinglées et fenêtres ouvertes, avec indicateurs cyan et aperçu groupé.",
+        "Icon": "preferences-system-windows",
+        "Id": "com.aso.dock",
+        "License": "MIT",
+        "Name": "Dock Flottant",
+        "Version": "0.1.0",
+        "Website": "https://github.com/27sehouodiasabraham/plasma-perso"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- Arrière-plan transparent opaque (aucune image fixe) -->
+    <entry name="backgroundTintColor" type="Color">
+      <default>#050d10</default>
+    </entry>
+    <entry name="backgroundOpacity" type="Int">
+      <default>58</default>
+      <min>0</min>
+      <max>100</max>
+    </entry>
+
+    <!-- Horloge et Date -->
+    <entry name="showClock" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="timeFormat" type="String">
+      <default>HH:mm</default>
+    </entry>
+    <entry name="dateFormat" type="String">
+      <default>dd.MM.yyyy</default>
+    </entry>
+    <entry name="clockSize" type="Int">
+      <default>68</default>
+      <min>28</min>
+      <max>120</max>
+    </entry>
+    <entry name="dateSize" type="Int">
+      <default>18</default>
+      <min>11</min>
+      <max>36</max>
+    </entry>
+    <entry name="clockTopRatio" type="Int">
+      <default>27</default>
+      <min>10</min>
+      <max>45</max>
+    </entry>
+
+    <!-- Profil & Avatar (photo système utilisateur, sinon ui/assets/default-avatar.jpg) -->
+    <entry name="userNameOverride" type="String">
+      <default></default>
+    </entry>
+    <entry name="avatarOverride" type="String">
+      <default></default>
+    </entry>
+    <entry name="avatarSize" type="Int">
+      <default>100</default>
+      <min>60</min>
+      <max>160</max>
+    </entry>
+
+    <!-- Carte Glassmorphique & Champ Mot de passe -->
+    <entry name="passwordPlaceholder" type="String">
+      <default>Пароль</default>
+    </entry>
+    <entry name="demoPassword" type="String">
+      <default></default>
+    </entry>
+    <entry name="accentColor" type="Color">
+      <default>#45d0db</default>
+    </entry>
+    <entry name="cardBgColor" type="Color">
+      <default>#586a74</default>
+    </entry>
+    <entry name="cardOpacity" type="Int">
+      <default>44</default>
+      <min>10</min>
+      <max>95</max>
+    </entry>
+    <entry name="cardRadius" type="Int">
+      <default>16</default>
+      <min>0</min>
+      <max>36</max>
+    </entry>
+    <entry name="cardWidth" type="Int">
+      <default>320</default>
+      <min>240</min>
+      <max>480</max>
+    </entry>
+
+    <!-- Options -->
+    <entry name="showPowerButton" type="Bool">
+      <default>true</default>
+    </entry>
+  </group>
+</kcfg>

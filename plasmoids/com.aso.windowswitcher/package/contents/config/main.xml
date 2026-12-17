@@ -4,6 +4,7 @@
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <kcfgfile name=""/>
   <group name="General">
+    <!-- Bouton 1 -->
     <entry name="b1Enabled" type="Bool"><default>true</default></entry>
     <entry name="b1Kind" type="Int"><default>0</default><min>0</min><max>1</max></entry>
     <entry name="b1Action" type="String"><default>ExposeAll</default></entry>
@@ -11,8 +12,10 @@
     <entry name="b1Icon" type="String"><default></default></entry>
     <entry name="b1Tooltip" type="String"><default></default></entry>
     <entry name="b1Label" type="String"><default></default></entry>
-    <entry name="b1IconColor" type="Color"><default>#ffffff</default></entry>
+    <entry name="b1IconColor" type="Color"><default>#e8f4f8</default></entry>
     <entry name="b1IconColorCustom" type="Bool"><default>false</default></entry>
+
+    <!-- Bouton 2 -->
     <entry name="b2Enabled" type="Bool"><default>true</default></entry>
     <entry name="b2Kind" type="Int"><default>0</default><min>0</min><max>1</max></entry>
     <entry name="b2Action" type="String"><default>Grid View</default></entry>
@@ -20,24 +23,41 @@
     <entry name="b2Icon" type="String"><default></default></entry>
     <entry name="b2Tooltip" type="String"><default></default></entry>
     <entry name="b2Label" type="String"><default></default></entry>
-    <entry name="b2IconColor" type="Color"><default>#ffffff</default></entry>
+    <entry name="b2IconColor" type="Color"><default>#e8f4f8</default></entry>
     <entry name="b2IconColorCustom" type="Bool"><default>false</default></entry>
-    <entry name="iconSize" type="Int"><default>0</default><min>0</min><max>64</max></entry>
+
+    <!-- Bureaux & Fenêtres (v0.2.0) -->
+    <entry name="showWindowCount" type="Bool"><default>true</default></entry>
+    <entry name="showDesktopPills" type="Bool"><default>true</default></entry>
+    <entry name="wheelSwitchDesktop" type="Bool"><default>true</default></entry>
+    <entry name="middleClickOverview" type="Bool"><default>true</default></entry>
+
+    <!-- Îlot vitré flottant (v0.2.0) -->
+    <entry name="glassContainerEnabled" type="Bool"><default>true</default></entry>
+    <entry name="glassBgColor" type="Color"><default>#0b161c</default></entry>
+    <entry name="glassOpacity" type="Int"><default>72</default><min>0</min><max>100</max></entry>
+    <entry name="accentColor" type="Color"><default>#45d0db</default></entry>
+    <entry name="showBorder" type="Bool"><default>true</default></entry>
+    <entry name="pillRadius" type="Int"><default>16</default><min>0</min><max>40</max></entry>
+    <entry name="pillPadding" type="Int"><default>5</default><min>0</min><max>24</max></entry>
+
+    <!-- Apparence & compatibilité v0.1.0 -->
+    <entry name="iconSize" type="Int"><default>18</default><min>0</min><max>64</max></entry>
     <entry name="tintIcons" type="Bool"><default>true</default></entry>
     <entry name="showLabels" type="Bool"><default>false</default></entry>
     <entry name="labelPosition" type="Int"><default>0</default><min>0</min><max>1</max></entry>
     <entry name="fontFamily" type="String"><default></default></entry>
     <entry name="fontSize" type="Int"><default>0</default><min>0</min><max>40</max></entry>
-    <entry name="buttonPadding" type="Int"><default>4</default><min>0</min><max>30</max></entry>
-    <entry name="buttonSpacing" type="Int"><default>4</default><min>0</min><max>40</max></entry>
-    <entry name="buttonRadius" type="Int"><default>6</default><min>0</min><max>40</max></entry>
+    <entry name="buttonPadding" type="Int"><default>6</default><min>0</min><max>30</max></entry>
+    <entry name="buttonSpacing" type="Int"><default>6</default><min>0</min><max>40</max></entry>
+    <entry name="buttonRadius" type="Int"><default>11</default><min>0</min><max>40</max></entry>
     <entry name="buttonBgColor" type="Color"><default>#ffffff</default></entry>
     <entry name="buttonBgColorCustom" type="Bool"><default>false</default></entry>
-    <entry name="buttonBgOpacity" type="Int"><default>0</default><min>0</min><max>100</max></entry>
-    <entry name="hoverColor" type="Color"><default>#ffffff</default></entry>
-    <entry name="hoverColorCustom" type="Bool"><default>false</default></entry>
-    <entry name="hoverOpacity" type="Int"><default>12</default><min>0</min><max>100</max></entry>
-    <entry name="pressedOpacity" type="Int"><default>25</default><min>0</min><max>100</max></entry>
+    <entry name="buttonBgOpacity" type="Int"><default>4</default><min>0</min><max>100</max></entry>
+    <entry name="hoverColor" type="Color"><default>#45d0db</default></entry>
+    <entry name="hoverColorCustom" type="Bool"><default>true</default></entry>
+    <entry name="hoverOpacity" type="Int"><default>16</default><min>0</min><max>100</max></entry>
+    <entry name="pressedOpacity" type="Int"><default>28</default><min>0</min><max>100</max></entry>
     <entry name="orientation" type="Int"><default>0</default><min>0</min><max>2</max></entry>
     <entry name="swapOrder" type="Bool"><default>false</default></entry>
     <entry name="showTooltips" type="Bool"><default>true</default></entry>

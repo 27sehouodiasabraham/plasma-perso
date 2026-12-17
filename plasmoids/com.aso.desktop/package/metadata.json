@@ -1,0 +1,20 @@
+{
+    "KPackageStructure": "Plasma/LookAndFeel",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Email": "",
+                "Name": "Odias Abraham SEHOU"
+            }
+        ],
+        "Category": "Look and Feel",
+        "Description": "Environnement de bureau moderne Floating Glass Islands assemblant les widgets autonomes com.aso.*",
+        "Icon": "preferences-desktop-theme-global",
+        "Id": "com.aso.desktop",
+        "License": "MIT",
+        "Name": "ASO Floating Glass",
+        "Version": "0.1.0",
+        "Website": "https://github.com/27sehouodiasabraham/plasma-perso"
+    },
+    "X-Plasma-API-Minimum-Version": "6.0"
+}

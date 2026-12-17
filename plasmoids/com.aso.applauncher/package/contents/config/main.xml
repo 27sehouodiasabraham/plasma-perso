@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- Général -->
+    <entry name="panelIcon" type="String">
+      <default>view-app-grid-symbolic</default>
+    </entry>
+    <entry name="searchPlaceholder" type="String">
+      <default>Rechercher une application, un calcul ou une action…</default>
+    </entry>
+    <entry name="showPinnedRow" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableCalculator" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="enableSystemActions" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="closeOnLaunch" type="Bool">
+      <default>true</default>
+    </entry>
+
+    <!-- Catégories et grille -->
+    <entry name="showCategoryBar" type="Bool">
+      <default>true</default>
+    </entry>
+    <entry name="gridColumns" type="Int">
+      <default>5</default>
+      <min>3</min>
+      <max>8</max>
+    </entry>
+    <entry name="iconSize" type="Int">
+      <default>48</default>
+      <min>32</min>
+      <max>72</max>
+    </entry>
+    <entry name="maxPinnedItems" type="Int">
+      <default>8</default>
+      <min>4</min>
+      <max>12</max>
+    </entry>
+
+    <!-- Apparence (cohérence avec com.aso.lockscreen) -->
+    <entry name="backgroundTintColor" type="Color">
+      <default>#050d10</default>
+    </entry>
+    <entry name="backgroundOpacity" type="Int">
+      <default>72</default>
+      <min>15</min>
+      <max>98</max>
+    </entry>
+    <entry name="cardBgColor" type="Color">
+      <default>#586a74</default>
+    </entry>
+    <entry name="cardOpacity" type="Int">
+      <default>34</default>
+      <min>10</min>
+      <max>90</max>
+    </entry>
+    <entry name="accentColor" type="Color">
+      <default>#45d0db</default>
+    </entry>
+    <entry name="cardRadius" type="Int">
+      <default>18</default>
+      <min>0</min>
+      <max>32</max>
+    </entry>
+    <entry name="popupWidth" type="Int">
+      <default>760</default>
+      <min>560</min>
+      <max>1100</max>
+    </entry>
+    <entry name="popupHeight" type="Int">
+      <default>560</default>
+      <min>420</min>
+      <max>820</max>
+    </entry>
+  </group>
+</kcfg>

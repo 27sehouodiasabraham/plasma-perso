@@ -1,21 +1,25 @@
-# Fenêtres et bureaux (com.aso.windowswitcher) — v0.1.0
+# Fenêtres et bureaux (com.aso.windowswitcher) — v0.2.0
 
-Deux boutons dans le panneau :
-- icône « fenêtres » : toutes les fenêtres de tous les bureaux (action KWin `ExposeAll`)
-- icône « bureaux » : grille des bureaux avec leurs fenêtres (action KWin `Grid View`)
+Widget modulaire Plasma 6 adapté à l'architecture **Floating Glass Islands** (îlot vitré sombre `#0b161c` et accent cyan `#45d0db`).
+
+## Fonctionnalités v0.2.0
+- **Îlot vitré flottant** : conteneur pilule translucide harmonisé avec `com.aso.dock` et `com.aso.applauncher` (désactivable dans *Apparence* pour un panneau classique).
+- **Compteur de fenêtres en direct** : pastille cyan indiquant le nombre réel de fenêtres ouvertes via `TaskManager.TasksModel`.
+- **Pilules des bureaux virtuels** : indicateurs interactifs des bureaux virtuels (`TaskManager.VirtualDesktopInfo`) avec clic direct pour changer de bureau et prise en charge de la molette de souris.
+- **2 boutons entièrement configurables** : effets KWin (`ExposeAll`, `Grid View`, `Overview`, `Expose`, `ExposeClass`, `Show Desktop`) ou commande shell personnalisée, clic milieu vers *Vue d'ensemble*.
+
+## Installation / Mise à jour locale
 
 ```bash
-kpackagetool6 -t Plasma/Applet -i plasmoids/com.aso.windowswitcher/package    # puis -u pour les mises à jour
+# Première installation
+kpackagetool6 -t Plasma/Applet -i plasmoids/com.aso.windowswitcher/package
+
+# Mise à jour depuis la v0.1.0
+kpackagetool6 -t Plasma/Applet -u plasmoids/com.aso.windowswitcher/package
 ```
 
-Pour changer les actions : variables `leftAction` / `rightAction` en haut de `contents/ui/main.qml`
-(`ExposeAll`, `Grid View`, `Overview`, `Expose`). Test en terminal :
+## Test rapide sans installation
 
 ```bash
-busctl --user call org.kde.kglobalaccel /component/kwin org.kde.kglobalaccel.Component invokeShortcut s 'ExposeAll'
+plasmoidviewer -a plasmoids/com.aso.windowswitcher/package
 ```
-
-## Personnalisation (clic droit sur le widget → Configurer…)
-- **Bouton 1 / Bouton 2** : afficher ou masquer, effet KWin (6 choix) ou **commande personnalisée**, icône au choix, infobulle, texte, couleur de l'icône.
-- **Apparence** : taille des icônes, texte sur les boutons (police, taille, position), marges, espace, arrondi, couleurs et opacités
-  (repos / survol / clic), orientation, ordre inversé, infobulles, opacité globale.
