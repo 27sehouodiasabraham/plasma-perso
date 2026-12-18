@@ -20,11 +20,7 @@ function addAutonomousWidget(container, primaryId, fallbackId) {
 }
 
 // 1. Fond d'écran par défaut (installé depuis package/contents/wallpapers/)
-var dataRoot = userDataPath();
-if (dataRoot.length > 0 && dataRoot.charAt(dataRoot.length - 1) !== "/") {
-    dataRoot += "/";
-}
-var defaultWallpaper = dataRoot + "wallpapers/aso-desktop/01-aurora-teal.jpg";
+var defaultWallpaper = userDataPath("data", "wallpapers/aso-desktop/01-aurora-teal.jpg");
 
 var allDesktops = desktopsForActivity(currentActivity());
 for (var i = 0; i < allDesktops.length; i++) {
@@ -36,46 +32,54 @@ for (var i = 0; i < allDesktops.length; i++) {
 }
 
 // 2. Îlot haut gauche : Lanceur d'applications + Switcher fenêtres/bureaux
-var topLeft = new plasma.Panel();
+var topLeft = new Panel();
 topLeft.location = "top";
 topLeft.alignment = "left";
 topLeft.floating = true;
 topLeft.lengthMode = "fit";
 topLeft.height = 46;
 topLeft.hiding = "none";
+topLeft.opacity = "translucent";
 
-addAutonomousWidget(topLeft, "com.aso.applauncher", "org.kde.plasma.kickoff");
+var launcher = addAutonomousWidget(topLeft, "com.aso.applauncher", "org.kde.plasma.kickoff");
+if (launcher) {
+    launcher.currentConfigGroup = ["Shortcuts"];
+    launcher.writeConfig("global", "Alt+F1");
+}
 addAutonomousWidget(topLeft, "com.aso.windowswitcher", null);
 
 // 3. Îlot haut centre : Date, heure & notifications
-var topCenter = new plasma.Panel();
+var topCenter = new Panel();
 topCenter.location = "top";
 topCenter.alignment = "center";
 topCenter.floating = true;
 topCenter.lengthMode = "fit";
 topCenter.height = 46;
 topCenter.hiding = "none";
+topCenter.opacity = "translucent";
 
 addAutonomousWidget(topCenter, "com.aso.datetime", "org.kde.plasma.digitalclock");
 
 // 4. Îlot haut droit : Réglages rapides
-var topRight = new plasma.Panel();
+var topRight = new Panel();
 topRight.location = "top";
 topRight.alignment = "right";
 topRight.floating = true;
 topRight.lengthMode = "fit";
 topRight.height = 46;
 topRight.hiding = "none";
+topRight.opacity = "translucent";
 
 addAutonomousWidget(topRight, "com.aso.quicksettings", "org.kde.plasma.systemtray");
 
 // 5. Îlot bas centre : Dock flottant des applications
-var bottomDock = new plasma.Panel();
+var bottomDock = new Panel();
 bottomDock.location = "bottom";
 bottomDock.alignment = "center";
 bottomDock.floating = true;
 bottomDock.lengthMode = "fit";
 bottomDock.height = 66;
 bottomDock.hiding = "dodgewindows";
+bottomDock.opacity = "translucent";
 
 addAutonomousWidget(bottomDock, "com.aso.dock", "org.kde.plasma.icontasks");

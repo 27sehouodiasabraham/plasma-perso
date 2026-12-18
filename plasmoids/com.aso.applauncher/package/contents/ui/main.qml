@@ -22,6 +22,13 @@ PlasmoidItem {
     implicitWidth: inPanel ? Kirigami.Units.iconSizes.medium : Number(cfg.popupWidth || 760)
     implicitHeight: inPanel ? Kirigami.Units.iconSizes.medium : Number(cfg.popupHeight || 560)
 
+    Connections {
+        target: Plasmoid
+        function onActivated() {
+            root.expanded = !root.expanded;
+        }
+    }
+
     compactRepresentation: Component {
         Item {
             implicitWidth: Kirigami.Units.iconSizes.large
