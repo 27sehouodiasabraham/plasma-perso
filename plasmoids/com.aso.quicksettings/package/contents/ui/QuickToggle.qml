@@ -24,7 +24,12 @@ Rectangle {
         : Kirigami.Theme.highlightedTextColor
     readonly property color fg: active ? activeFg : Kirigami.Theme.textColor
 
-    implicitHeight: cfg.tileHeight
+    readonly property int minTileHeight: Math.max(32, Number(cfg.tileHeight || 54))
+    readonly property int contentNaturalHeight: Math.max(Kirigami.Units.iconSizes.medium, contentCol.implicitHeight)
+
+    clip: true
+    implicitWidth: 0
+    implicitHeight: Math.max(minTileHeight, contentNaturalHeight + Kirigami.Units.smallSpacing * 2)
     radius: cfg.tileRadius
     color: active ? accent : Qt.alpha(Kirigami.Theme.textColor, cfg.tileOpacity / 100)
 
@@ -39,8 +44,10 @@ Rectangle {
         // Zone principale : bascule
         MouseArea {
             id: mainArea
+            clip: true
             Layout.fillWidth: true
             Layout.fillHeight: true
+            Layout.minimumWidth: 0
             hoverEnabled: true
             activeFocusOnTab: true
             onClicked: tile.toggled()
@@ -55,35 +62,43 @@ Rectangle {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: Kirigami.Units.largeSpacing
+                anchors.leftMargin: Kirigami.Units.smallSpacing * 2
                 anchors.rightMargin: Kirigami.Units.smallSpacing
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.smallSpacing * 1.5
 
                 QsIcon {
                     source: tile.iconName
                     tint: tile.active ? tile.activeFg : (tile.cfg.iconColorCustom ? tile.cfg.iconColor : Kirigami.Theme.textColor)
-                    implicitWidth: Kirigami.Units.iconSizes.medium
-                    implicitHeight: Kirigami.Units.iconSizes.medium
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                    Layout.alignment: Qt.AlignVCenter
                 }
 
                 ColumnLayout {
+                    id: contentCol
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
+                    Layout.alignment: Qt.AlignVCenter
                     spacing: 0
 
                     QsLabel {
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         text: tile.title
                         color: tile.fg
                         font.bold: true
+                        maximumLineCount: 1
                         elide: Text.ElideRight
                     }
                     QsLabel {
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         visible: text.length > 0
                         text: tile.subtitle
                         color: tile.fg
                         opacity: 0.8
                         small: true
+                        maximumLineCount: 1
                         elide: Text.ElideRight
                     }
                 }
@@ -94,8 +109,9 @@ Rectangle {
         MouseArea {
             id: detailsArea
             visible: tile.hasDetails
+            clip: true
             Layout.fillHeight: true
-            Layout.preferredWidth: Kirigami.Units.gridUnit * 2
+            Layout.preferredWidth: Math.round(Kirigami.Units.gridUnit * 1.65)
             hoverEnabled: true
             onClicked: tile.detailsRequested()
 
@@ -108,12 +124,15 @@ Rectangle {
             Rectangle {
                 width: 1
                 height: parent.height * 0.5
+                anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
                 color: tile.fg
                 opacity: 0.3
             }
             QsIcon {
                 anchors.centerIn: parent
+                width: Kirigami.Units.iconSizes.small
+                height: Kirigami.Units.iconSizes.small
                 source: "go-next"
                 tint: tile.fg
             }

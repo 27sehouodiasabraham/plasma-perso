@@ -65,7 +65,7 @@ KCM.SimpleKCM {
             wrapMode: Text.Wrap
             opacity: 0.7
             font: Kirigami.Theme.smallFont
-            text: "Le cadre de la fenêtre suit le thème Plasma (réglé dans les paramètres système)."
+            text: "La fenêtre s'adapte automatiquement au contenu et à l'écran pour éviter tout débordement. Le cadre suit le thème Plasma."
         }
         Kirigami.Separator {
             Kirigami.FormData.isSection: true

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0 http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- Dispositions visibles -->
+    <entry name="showTwoLayouts" type="Bool"><default>true</default></entry>
+    <entry name="showThreeLayouts" type="Bool"><default>true</default></entry>
+    <entry name="showFourLayouts" type="Bool"><default>true</default></entry>
+
+    <!-- Marges compactes Floating Glass -->
+    <entry name="windowGap" type="Int"><default>6</default><min>0</min><max>32</max></entry>
+    <entry name="outerMargin" type="Int"><default>6</default><min>0</min><max>32</max></entry>
+    <entry name="autoCloseAfterSnap" type="Bool"><default>true</default></entry>
+
+    <!-- Apparence -->
+    <entry name="panelIcon" type="String"><default>view-grid-symbolic</default></entry>
+    <entry name="accentColor" type="Color"><default>#45d0db</default></entry>
+    <entry name="bgColor" type="Color"><default>#0b161c</default></entry>
+    <entry name="bgOpacity" type="Int"><default>86</default><min>20</min><max>100</max></entry>
+    <entry name="cardRadius" type="Int"><default>12</default><min>4</min><max>24</max></entry>
+    <entry name="showTooltips" type="Bool"><default>true</default></entry>
+  </group>
+</kcfg>

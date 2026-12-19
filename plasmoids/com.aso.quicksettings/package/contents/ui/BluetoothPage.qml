@@ -14,10 +14,12 @@ ColumnLayout {
     signal back()
 
     spacing: Kirigami.Units.smallSpacing
+    clip: true
 
     // ---- En-tête ----
     RowLayout {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
 
         PlasmaComponents.ToolButton {
             icon.name: "go-previous"
@@ -26,7 +28,9 @@ ColumnLayout {
         QsLabel {
             text: "Bluetooth"
             font.bold: true
+            elide: Text.ElideRight
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
         }
         PlasmaComponents.BusyIndicator {
             visible: page.backend.btScanning
@@ -50,16 +54,20 @@ ColumnLayout {
 
     QsLabel {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         visible: text.length > 0
         text: page.backend.btMessage
         color: Kirigami.Theme.negativeTextColor
         wrapMode: Text.Wrap
+        maximumLineCount: 3
+        elide: Text.ElideRight
         small: true
     }
 
     QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
         visible: !page.backend.btPresent || !page.backend.btPowered
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -71,6 +79,7 @@ ColumnLayout {
     QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
         visible: page.backend.btPowered && list.count === 0
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -84,8 +93,11 @@ ColumnLayout {
         id: list
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
+        Layout.minimumHeight: 0
         visible: page.backend.btPowered && count > 0
         clip: true
+        boundsBehavior: Flickable.StopAtBounds
         spacing: 2
         model: page.backend.btModel
 
@@ -104,8 +116,9 @@ ColumnLayout {
 
             readonly property bool busy: page.backend.btBusyMac === mac
 
-            width: ListView.view.width
-            implicitHeight: Kirigami.Units.gridUnit * 2.8
+            width: ListView.view ? ListView.view.width : 0
+            clip: true
+            implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.8, btTextCol.implicitHeight + Kirigami.Units.smallSpacing * 2)
             radius: 6
             color: connected ? Qt.alpha(Kirigami.Theme.highlightColor, 0.25)
                              : (rowMouse.containsMouse ? Qt.alpha(Kirigami.Theme.textColor, 0.08) : "transparent")
@@ -123,33 +136,40 @@ ColumnLayout {
 
             RowLayout {
                 anchors.fill: parent
-                anchors.leftMargin: Kirigami.Units.largeSpacing
+                anchors.leftMargin: Kirigami.Units.smallSpacing * 2
                 anchors.rightMargin: Kirigami.Units.smallSpacing
-                spacing: Kirigami.Units.largeSpacing
+                spacing: Kirigami.Units.smallSpacing * 1.5
 
                 QsIcon {
                     source: row.icon.length > 0 ? row.icon : "network-bluetooth"
-                    implicitWidth: Kirigami.Units.iconSizes.medium
-                    implicitHeight: Kirigami.Units.iconSizes.medium
+                    Layout.preferredWidth: Kirigami.Units.iconSizes.medium
+                    Layout.preferredHeight: Kirigami.Units.iconSizes.medium
+                    Layout.alignment: Qt.AlignVCenter
                 }
 
                 ColumnLayout {
+                    id: btTextCol
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     spacing: 0
 
                     QsLabel {
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         text: row.name
                         font.bold: row.connected
+                        maximumLineCount: 1
                         elide: Text.ElideRight
                     }
                     QsLabel {
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         text: (row.connected ? "Connecté" : row.paired ? "Appairé" : "Disponible")
                               + (row.battery >= 0 ? " · Batterie " + row.battery + " %" : "")
                               + (row.rssi > -999 ? " · " + row.rssi + " dBm" : "")
                         opacity: 0.7
                         small: true
+                        maximumLineCount: 1
                         elide: Text.ElideRight
                     }
                 }
@@ -180,6 +200,8 @@ ColumnLayout {
 
     PlasmaComponents.Button {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        clip: true
         icon.name: "configure"
         text: "Paramètres Bluetooth…"
         flat: true

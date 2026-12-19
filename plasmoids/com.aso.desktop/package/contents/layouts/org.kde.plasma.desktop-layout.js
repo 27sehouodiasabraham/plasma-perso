@@ -47,6 +47,7 @@ if (launcher) {
     launcher.writeConfig("global", "Alt+F1");
 }
 addAutonomousWidget(topLeft, "com.aso.windowswitcher", null);
+addAutonomousWidget(topLeft, "com.aso.snaplayout", null);
 
 // 3. Îlot haut centre : Date, heure & notifications
 var topCenter = new Panel();

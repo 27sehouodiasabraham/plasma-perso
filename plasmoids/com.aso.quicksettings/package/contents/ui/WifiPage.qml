@@ -17,10 +17,12 @@ ColumnLayout {
     property string password: ""
 
     spacing: Kirigami.Units.smallSpacing
+    clip: true
 
     // ---- En-tête ----
     RowLayout {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
 
         PlasmaComponents.ToolButton {
             icon.name: "go-previous"
@@ -29,7 +31,9 @@ ColumnLayout {
         QsLabel {
             text: "Wi-Fi"
             font.bold: true
+            elide: Text.ElideRight
             Layout.fillWidth: true
+            Layout.minimumWidth: 0
         }
         PlasmaComponents.BusyIndicator {
             visible: page.backend.wifiScanning
@@ -50,19 +54,24 @@ ColumnLayout {
 
     QsLabel {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
         visible: text.length > 0
         text: page.backend.wifiMessage
         color: Kirigami.Theme.negativeTextColor
         wrapMode: Text.Wrap
+        maximumLineCount: 3
+        elide: Text.ElideRight
         small: true
     }
 
     QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
         visible: !page.backend.wifiEnabled
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.Wrap
         text: "Wi-Fi désactivé"
         opacity: 0.7
     }
@@ -70,9 +79,11 @@ ColumnLayout {
     QsLabel {
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
         visible: page.backend.wifiEnabled && list.count === 0
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
+        wrapMode: Text.Wrap
         text: page.backend.wifiScanning ? "Recherche des réseaux…" : "Aucun réseau détecté"
         opacity: 0.7
     }
@@ -82,8 +93,11 @@ ColumnLayout {
         id: list
         Layout.fillWidth: true
         Layout.fillHeight: true
+        Layout.minimumWidth: 0
+        Layout.minimumHeight: 0
         visible: page.backend.wifiEnabled && count > 0
         clip: true
+        boundsBehavior: Flickable.StopAtBounds
         spacing: 2
         model: page.backend.wifiModel
 
@@ -103,8 +117,9 @@ ColumnLayout {
             readonly property bool expanded: page.expandedSsid === ssid
             readonly property bool busy: page.backend.wifiBusySsid === ssid
 
-            width: ListView.view.width
+            width: ListView.view ? ListView.view.width : 0
             spacing: 2
+            clip: true
 
             function activate() {
                 if (inUse || busy) return;
@@ -125,7 +140,9 @@ ColumnLayout {
 
             Rectangle {
                 Layout.fillWidth: true
-                implicitHeight: Kirigami.Units.gridUnit * 2.6
+                Layout.minimumWidth: 0
+                clip: true
+                implicitHeight: Math.max(Kirigami.Units.gridUnit * 2.6, wifiTextCol.implicitHeight + Kirigami.Units.smallSpacing * 2)
                 radius: 6
                 color: row.inUse ? Qt.alpha(Kirigami.Theme.highlightColor, 0.25)
                                  : (rowMouse.containsMouse ? Qt.alpha(Kirigami.Theme.textColor, 0.08) : "transparent")
@@ -139,9 +156,9 @@ ColumnLayout {
 
                 RowLayout {
                     anchors.fill: parent
-                    anchors.leftMargin: Kirigami.Units.largeSpacing
+                    anchors.leftMargin: Kirigami.Units.smallSpacing * 2
                     anchors.rightMargin: Kirigami.Units.smallSpacing
-                    spacing: Kirigami.Units.largeSpacing
+                    spacing: Kirigami.Units.smallSpacing * 1.5
 
                     SignalBars {
                         level: Util.wifiLevel(row.strength)
@@ -149,21 +166,27 @@ ColumnLayout {
                     }
 
                     ColumnLayout {
+                        id: wifiTextCol
                         Layout.fillWidth: true
+                        Layout.minimumWidth: 0
                         spacing: 0
 
                         QsLabel {
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             text: row.ssid
                             font.bold: row.inUse
+                            maximumLineCount: 1
                             elide: Text.ElideRight
                         }
                         QsLabel {
                             Layout.fillWidth: true
+                            Layout.minimumWidth: 0
                             text: (row.inUse ? "Connecté" : row.saved ? "Enregistré" : row.secure ? row.security : "Ouvert")
                                   + " · " + row.strength + " %"
                             opacity: 0.7
                             small: true
+                            maximumLineCount: 1
                             elide: Text.ElideRight
                         }
                     }
@@ -179,6 +202,8 @@ ColumnLayout {
                         visible: row.secure && !row.busy
                         source: "lock"
                         opacity: 0.7
+                        Layout.preferredWidth: Kirigami.Units.iconSizes.small
+                        Layout.preferredHeight: Kirigami.Units.iconSizes.small
                     }
 
                     PlasmaComponents.ToolButton {
@@ -201,12 +226,16 @@ ColumnLayout {
             // Saisie du mot de passe (réseau sécurisé jamais utilisé)
             RowLayout {
                 Layout.fillWidth: true
-                Layout.leftMargin: Kirigami.Units.largeSpacing
+                Layout.minimumWidth: 0
+                Layout.leftMargin: Kirigami.Units.smallSpacing * 2
+                Layout.rightMargin: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.smallSpacing
                 visible: row.expanded
 
                 PlasmaComponents.TextField {
                     id: pwField
                     Layout.fillWidth: true
+                    Layout.minimumWidth: 0
                     echoMode: TextInput.Password
                     placeholderText: "Mot de passe"
                     text: page.password
@@ -215,7 +244,8 @@ ColumnLayout {
                     onVisibleChanged: if (visible) forceActiveFocus()
                 }
                 PlasmaComponents.Button {
-                    text: "Se connecter"
+                    text: "Connexion"
+                    Layout.maximumWidth: Kirigami.Units.gridUnit * 7
                     enabled: page.password.length > 0
                     onClicked: row.connectWithPassword()
                 }
@@ -225,6 +255,8 @@ ColumnLayout {
 
     PlasmaComponents.Button {
         Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        clip: true
         icon.name: "configure"
         text: "Paramètres réseau…"
         flat: true
