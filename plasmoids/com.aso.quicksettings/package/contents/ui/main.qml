@@ -234,7 +234,7 @@ PlasmoidItem {
         readonly property real mainNaturalH: mainContent.implicitHeight + pad * 2
         // En page principale (0), s'adapte exactement au contenu réel sans vide inutile ni débordement.
         readonly property real targetH: stack.currentIndex === 0
-            ? Math.min(maxPopupH, Math.max(Kirigami.Units.gridUnit * 10, mainNaturalH))
+            ? Math.min(maxPopupH, Math.max(Kirigami.Units.gridUnit * 8, mainNaturalH))
             : Math.min(maxPopupH, Math.max(Kirigami.Units.gridUnit * 16, cfgH))
 
         // Réduit automatiquement le nombre de colonnes si la largeur utile est étroite.
@@ -250,9 +250,10 @@ PlasmoidItem {
         Layout.minimumWidth: Math.round(Math.min(targetW, Kirigami.Units.gridUnit * 16))
         Layout.preferredWidth: Math.round(targetW)
         Layout.maximumWidth: Math.round(maxPopupW)
-        Layout.minimumHeight: Math.round(Math.min(targetH, Kirigami.Units.gridUnit * 10))
+        // Sur la page principale, borne aussi minimum/maximum à targetH pour éviter que Plasma 6 garde un vide en bas.
+        Layout.minimumHeight: stack.currentIndex === 0 ? Math.round(targetH) : Math.round(Math.min(targetH, Kirigami.Units.gridUnit * 12))
         Layout.preferredHeight: Math.round(targetH)
-        Layout.maximumHeight: Math.round(maxPopupH)
+        Layout.maximumHeight: stack.currentIndex === 0 ? Math.round(targetH) : Math.round(maxPopupH)
 
         // Retour à la page principale et en haut du défilement quand le popup se ferme.
         Connections {
